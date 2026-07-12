@@ -1,6 +1,8 @@
 import type { AppData, Settings } from '../types'
 
-const STORAGE_KEY = 'mycycle.v1'
+const STORAGE_KEY = 'saedal.v1'
+/** 개명 전(마이사이클/밥팅구리의 그날 시절) 저장 키 — 발견 시 새 키로 자동 이전 */
+const LEGACY_STORAGE_KEY = 'mycycle.v1'
 
 export const DEFAULT_SETTINGS: Settings = {
   cycleLength: 28,
@@ -34,7 +36,15 @@ function isValidData(x: unknown): x is AppData {
 
 export function load(): AppData {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    let raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) {
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY)
+      if (legacy) {
+        localStorage.setItem(STORAGE_KEY, legacy)
+        localStorage.removeItem(LEGACY_STORAGE_KEY)
+        raw = legacy
+      }
+    }
     if (!raw) return defaults()
     const parsed: unknown = JSON.parse(raw)
     if (!isValidData(parsed)) return defaults()
@@ -57,7 +67,7 @@ export function save(data: AppData): void {
 }
 
 export function exportJSON(data: AppData): string {
-  return JSON.stringify({ app: 'mycycle', exported: true, ...data }, null, 2)
+  return JSON.stringify({ app: 'saedal', exported: true, ...data }, null, 2)
 }
 
 export function parseImport(text: string): AppData | null {

@@ -1,7 +1,7 @@
 {
-  "name": "밥팅구리의 그날",
-  "short_name": "밥팅구리의 그날",
-  "description": "밥팅구리의 생리 주기 기록과 다음 생리 · 가임기 예측",
+  "name": "새달",
+  "short_name": "새달",
+  "description": "생리 주기 기록과 다음 생리 · 가임기 예측",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#FFF6F8",

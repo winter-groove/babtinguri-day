@@ -12,7 +12,7 @@ export default function SettingsTab() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `밥팅구리의그날-백업-${today}.json`
+    a.download = `새달-백업-${today}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -21,7 +21,7 @@ export default function SettingsTab() {
     const text = await file.text()
     const parsed = parseImport(text)
     if (!parsed) {
-      window.alert('가져올 수 없는 파일이에요. 밥팅구리의 그날에서 내보낸 JSON 백업 파일인지 확인해 주세요.')
+      window.alert('가져올 수 없는 파일이에요. 새달에서 내보낸 JSON 백업 파일인지 확인해 주세요.')
       return
     }
     const periods = Object.keys(parsed.periodDays).length
@@ -118,7 +118,7 @@ export default function SettingsTab() {
       </section>
 
       <section className="card">
-        <h2 className="card-title">밥팅구리의 그날 정보</h2>
+        <h2 className="card-title">새달 정보</h2>
         <p className="small muted" style={{ lineHeight: 1.7, margin: 0 }}>
           🔒 모든 기록은 <b>이 기기에만</b> 저장돼요. 서버로 전송되지 않고, 계정도 필요 없어요.
           기기를 바꿀 땐 백업 내보내기/가져오기를 이용하세요.

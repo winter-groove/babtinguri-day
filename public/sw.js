@@ -1,5 +1,5 @@
-/* 밥팅구리의 그날 서비스 워커 — 같은 출처 GET 요청을 stale-while-revalidate로 캐시 */
-const CACHE = 'mycycle-v1';
+/* 새달 서비스 워커 — 같은 출처 GET 요청을 stale-while-revalidate로 캐시 */
+const CACHE = 'saedal-v1';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
