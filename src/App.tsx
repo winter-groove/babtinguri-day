@@ -32,6 +32,8 @@ export interface AppContextValue {
   setPeriodDay: (key: DateKey, flow: FlowLevel | null) => void
   startPeriod: () => void
   endPeriod: () => void
+  /** 지난 생리를 시작일+기간으로 한 번에 등록 */
+  addPeriodRun: (start: DateKey, length: number) => void
   deleteRun: (run: PeriodRun) => void
   updateLog: (key: DateKey, patch: Partial<DayLog>) => void
   updateSettings: (patch: Partial<Settings>) => void
@@ -146,6 +148,17 @@ export default function App() {
         const periodDays = { ...d.periodDays }
         for (let k = addDays(today, 1); k <= run.end; k = addDays(k, 1)) {
           delete periodDays[k]
+        }
+        return { ...d, periodDays }
+      }),
+
+    addPeriodRun: (start, length) =>
+      setData((d) => {
+        const periodDays = { ...d.periodDays }
+        for (let i = 0; i < length; i++) {
+          const k = addDays(start, i)
+          if (k > today) break // 미래는 기록하지 않는다
+          periodDays[k] = { flow: 3 }
         }
         return { ...d, periodDays }
       }),

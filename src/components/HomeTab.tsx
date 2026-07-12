@@ -12,10 +12,13 @@ import {
 } from '../lib/constants'
 import CycleRing from './CycleRing'
 import WeekStrip from './WeekStrip'
+import PastPeriodSheet from './PastPeriodSheet'
 import { DropIcon, PlusIcon } from './Icons'
+import { useState } from 'react'
 
 export default function HomeTab() {
-  const { today, status, pred, data, openDay, startPeriod, endPeriod } = useApp()
+  const { today, status, pred, data, runs, openDay, startPeriod, endPeriod } = useApp()
+  const [pastOpen, setPastOpen] = useState(false)
 
   const todayLog = data.dayLogs[today]
   const todayPeriod = data.periodDays[today]
@@ -63,6 +66,18 @@ export default function HomeTab() {
           </button>
         </div>
       </section>
+
+      {runs.length < 3 && (
+        <div className="banner tipbox">
+          <span>
+            📅 예전에 쓰던 앱이나 수첩의 <b>지난 생리 기록</b>을 옮겨 적으면 예측이 훨씬 정확해져요.
+            {pred && pred.basedOnCycles === 0 && ' 지금은 설정한 기본 주기로 예측 중이에요.'}
+          </span>
+          <button className="banner-btn" onClick={() => setPastOpen(true)}>
+            지난 기록 추가하기
+          </button>
+        </div>
+      )}
 
       {status.kind === 'waiting' && status.daysToNext !== null && status.daysToNext <= 3 && (
         <div className="banner notice">
@@ -114,6 +129,8 @@ export default function HomeTab() {
       <p className="disclaimer">
         예측은 기록을 바탕으로 한 추정이며 피임이나 의료적 판단의 근거로 사용할 수 없어요.
       </p>
+
+      {pastOpen && <PastPeriodSheet onClose={() => setPastOpen(false)} />}
     </main>
   )
 }

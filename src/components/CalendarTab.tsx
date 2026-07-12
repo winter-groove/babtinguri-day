@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useApp } from '../App'
 import { fromKey, monthGrid, monthOf, toKey, WEEKDAYS_KO } from '../lib/dates'
+import PastPeriodSheet from './PastPeriodSheet'
 
 export default function CalendarTab() {
   const { today, dayMap, data, openDay } = useApp()
   const [{ year, month }, setYM] = useState(() => monthOf(today))
+  const [pastOpen, setPastOpen] = useState(false)
 
   const move = (delta: number) => {
     setYM(({ year, month }) => {
@@ -76,10 +78,16 @@ export default function CalendarTab() {
         </div>
       </section>
 
+      <button className="settings-btn" onClick={() => setPastOpen(true)}>
+        📅 지난 생리 기록 추가
+      </button>
+
       <p className="disclaimer">
         날짜를 누르면 그날의 생리·증상을 기록하거나 수정할 수 있어요. 가임기·배란일은 추정치이며
         피임 목적으로 사용할 수 없어요.
       </p>
+
+      {pastOpen && <PastPeriodSheet onClose={() => setPastOpen(false)} />}
     </main>
   )
 }

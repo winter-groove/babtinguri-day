@@ -446,6 +446,25 @@ textarea {
   font-weight: 600;
 }
 
+.banner.tipbox {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.banner-btn {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pink-strong);
+  background: var(--pink-soft);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
 /* ── PIN 잠금 ─────────────────────────────────────────── */
 .lock-screen {
   min-height: 100dvh;
@@ -531,6 +550,51 @@ textarea {
 .pin-key.ghost {
   background: transparent;
   box-shadow: none;
+}
+
+/* ── 지난 생리 기록 ───────────────────────────────────── */
+.date-input {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+
+.run-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.run-row:last-child {
+  border-bottom: none;
+}
+
+.run-del {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pink-strong);
+  background: var(--pink-soft);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
 }
 
 /* ── 숫자 입력 (기초체온 등) ──────────────────────────── */

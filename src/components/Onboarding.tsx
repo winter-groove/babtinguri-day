@@ -51,6 +51,13 @@ export default function Onboarding() {
         </span>
       </div>
 
+      <div className="privacy-note">
+        <span>📅</span>
+        <span>
+          예전 기록이 있다면 시작한 뒤 <b>달력 → 지난 생리 기록 추가</b>에서 옮겨 적을 수 있어요.
+        </span>
+      </div>
+
       <button
         className="btn btn-primary"
         style={{ width: '100%' }}
