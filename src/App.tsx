@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import type { AppData, DateKey, DayLog, FlowLevel, Settings } from './types'
+import type { AppData, DateKey, DayLog, FlowLevel, PinLock, Settings } from './types'
 import { addDays, diffDays, todayKey } from './lib/dates'
 import {
   buildDayMap,
@@ -19,6 +19,7 @@ import CalendarTab from './components/CalendarTab'
 import InsightsTab from './components/InsightsTab'
 import SettingsTab from './components/SettingsTab'
 import DaySheet from './components/DaySheet'
+import LockScreen from './components/LockScreen'
 
 export interface AppContextValue {
   data: AppData
@@ -34,6 +35,7 @@ export interface AppContextValue {
   deleteRun: (run: PeriodRun) => void
   updateLog: (key: DateKey, patch: Partial<DayLog>) => void
   updateSettings: (patch: Partial<Settings>) => void
+  setLock: (lock: PinLock | null) => void
   completeOnboarding: (lastStart: DateKey | null, settings: Settings) => void
   importAll: (data: AppData) => void
   resetAll: () => void
@@ -53,6 +55,9 @@ function cleanLog(log: DayLog): DayLog | null {
   if (log.symptoms?.length) out.symptoms = log.symptoms
   if (log.discharge) out.discharge = log.discharge
   if (log.sex?.length) out.sex = log.sex
+  if (typeof log.temp === 'number' && !Number.isNaN(log.temp)) out.temp = log.temp
+  if (log.water && log.water > 0) out.water = log.water
+  if (log.meds?.length) out.meds = log.meds
   if (log.note?.trim()) out.note = log.note
   return Object.keys(out).length ? out : null
 }
@@ -62,10 +67,26 @@ export default function App() {
   const [today, setToday] = useState<DateKey>(todayKey)
   const [tab, setTab] = useState<Tab>('home')
   const [sheetDate, setSheetDate] = useState<DateKey | null>(null)
+  // 앱을 새로 열 때 PIN이 설정돼 있으면 잠금 상태로 시작
+  const [locked, setLocked] = useState<boolean>(() => Boolean(load().lock))
 
   useEffect(() => {
     save(data)
   }, [data])
+
+  // 테마 적용: 시스템 따름(기본) 또는 강제 라이트/다크
+  const theme = data.settings.theme
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'system') root.removeAttribute('data-theme')
+    else root.setAttribute('data-theme', theme)
+    const dark =
+      theme === 'dark' ||
+      (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', dark ? '#1f161c' : '#E8507E')
+  }, [theme])
 
   // 자정을 넘기면 오늘 날짜 갱신
   useEffect(() => {
@@ -150,6 +171,14 @@ export default function App() {
     updateSettings: (patch) =>
       setData((d) => ({ ...d, settings: { ...d.settings, ...patch } })),
 
+    setLock: (lock) =>
+      setData((d) => {
+        const next = { ...d }
+        if (lock) next.lock = lock
+        else delete next.lock
+        return next
+      }),
+
     completeOnboarding: (lastStart, settings) =>
       setData((d) => {
         const periodDays = { ...d.periodDays }
@@ -165,6 +194,14 @@ export default function App() {
 
     importAll: (imported) => setData(imported),
     resetAll: () => setData({ ...defaults(), onboarded: true }),
+  }
+
+  if (locked && data.lock) {
+    return (
+      <AppContext.Provider value={value}>
+        <LockScreen onUnlock={() => setLocked(false)} />
+      </AppContext.Provider>
+    )
   }
 
   if (!data.onboarded) {

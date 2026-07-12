@@ -4,12 +4,14 @@ import { formatFull, formatMD } from '../lib/dates'
 import {
   DISCHARGE_OPTIONS,
   FLOW_OPTIONS,
+  MED_OPTIONS,
   MOOD_OPTIONS,
   SEX_OPTIONS,
   SYMPTOM_OPTIONS,
   type ChipOption,
 } from '../lib/constants'
 import Sheet from './Sheet'
+import Stepper from './Stepper'
 
 function toggle(list: string[] | undefined, id: string): string[] {
   const cur = list ?? []
@@ -153,6 +155,50 @@ export default function DaySheet({ date, onClose }: { date: DateKey; onClose: ()
         options={SEX_OPTIONS}
         selected={log.sex ?? []}
         onToggle={(id) => updateLog(date, { sex: toggle(log.sex, id) })}
+      />
+
+      <section className="log-section">
+        <h4>🌡️ 기초체온</h4>
+        <div className="num-row">
+          <input
+            type="number"
+            inputMode="decimal"
+            step="0.05"
+            min="34"
+            max="42"
+            placeholder="36.50"
+            className="temp-input"
+            value={log.temp ?? ''}
+            onChange={(e) =>
+              updateLog(date, {
+                temp: e.target.value === '' ? undefined : Number(e.target.value),
+              })
+            }
+          />
+          <span className="muted small">°C · 아침에 일어나자마자 잰 값</span>
+        </div>
+      </section>
+
+      <section className="log-section">
+        <h4>🥤 수분 섭취</h4>
+        <div className="num-row">
+          <Stepper
+            label="수분 섭취"
+            value={log.water ?? 0}
+            min={0}
+            max={12}
+            unit="잔"
+            onChange={(v) => updateLog(date, { water: v > 0 ? v : undefined })}
+          />
+          <span className="muted small">물 한 잔 ≈ 250ml</span>
+        </div>
+      </section>
+
+      <ChipGroup
+        title="💊 복용약"
+        options={MED_OPTIONS}
+        selected={log.meds ?? []}
+        onToggle={(id) => updateLog(date, { meds: toggle(log.meds, id) })}
       />
 
       <section className="log-section">

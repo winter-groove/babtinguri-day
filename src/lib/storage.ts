@@ -8,6 +8,7 @@ export const DEFAULT_SETTINGS: Settings = {
   cycleLength: 28,
   periodLength: 5,
   lutealLength: 14,
+  theme: 'system',
 }
 
 export function defaults(): AppData {

@@ -4,6 +4,7 @@ import { tipFor } from '../lib/tips'
 import { PHASE_LABEL } from '../lib/cycle'
 import {
   FLOW_OPTIONS,
+  MED_OPTIONS,
   MOOD_OPTIONS,
   SYMPTOM_OPTIONS,
   emojiOf,
@@ -28,6 +29,11 @@ export default function HomeTab() {
   )
   todayLog?.symptoms?.forEach((id) =>
     chips.push(`${emojiOf(SYMPTOM_OPTIONS, id)} ${labelOf(SYMPTOM_OPTIONS, id)}`)
+  )
+  if (typeof todayLog?.temp === 'number') chips.push(`🌡️ ${todayLog.temp}°C`)
+  if (todayLog?.water) chips.push(`🥤 물 ${todayLog.water}잔`)
+  todayLog?.meds?.forEach((id) =>
+    chips.push(`${emojiOf(MED_OPTIONS, id)} ${labelOf(MED_OPTIONS, id)}`)
   )
   if (todayLog?.note) chips.push('📝 메모')
 
@@ -57,6 +63,14 @@ export default function HomeTab() {
           </button>
         </div>
       </section>
+
+      {status.kind === 'waiting' && status.daysToNext !== null && status.daysToNext <= 3 && (
+        <div className="banner notice">
+          {status.daysToNext === 0
+            ? '🩸 오늘 생리 예정일이에요. 시작되면 "생리 시작" 버튼을 눌러 주세요.'
+            : `🩸 다음 생리가 ${status.daysToNext === 1 ? '내일' : `${status.daysToNext}일 후`} 시작될 것으로 예측돼요. 생리용품을 미리 챙겨두면 좋아요.`}
+        </div>
+      )}
 
       {status.kind === 'late' && (
         <div className="banner late">

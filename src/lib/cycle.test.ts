@@ -10,7 +10,7 @@ import {
 } from './cycle'
 import type { PeriodDay, Settings } from '../types'
 
-const SETTINGS: Settings = { cycleLength: 28, periodLength: 5, lutealLength: 14 }
+const SETTINGS: Settings = { cycleLength: 28, periodLength: 5, lutealLength: 14, theme: 'system' }
 
 function markRange(days: Record<string, PeriodDay>, start: string, len: number) {
   for (let i = 0; i < len; i++) days[addDays(start, i)] = { flow: 3 }

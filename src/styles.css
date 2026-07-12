@@ -28,6 +28,11 @@
   --grid: #ece5e8;
   --track: #f4eaee;
 
+  --tabbar-bg: rgba(255, 255, 255, 0.94);
+  --good-soft: #e6f4e6;
+  --good-ink: #0a6b0a;
+  --ovu-ink: #ffffff;
+
   --radius: 20px;
   --radius-sm: 14px;
   --shadow: 0 10px 30px rgba(214, 62, 109, 0.08);
@@ -36,6 +41,68 @@
   font-family:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* ── 다크 모드 토큰 (시스템 설정 따름 · 앱 내 라이트 강제 시 제외) ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #1f161c;
+    --bg-deep: #120c10;
+    --card: #2b1f27;
+    --ink: #f5eaf0;
+    --ink-2: #c9b2be;
+    --ink-3: #97828d;
+    --line: #3d2e37;
+    --pink: #e94f7f;
+    --pink-strong: #f884a8;
+    --pink-soft: #45222f;
+    --pink-fade: #5a2c3c;
+    --teal: #0f9dc0;
+    --teal-deep: #4cc3de;
+    --teal-soft: #16333e;
+    --violet: #ab8ff0;
+    --violet-soft: #2f2545;
+    --amber: #dfa945;
+    --amber-soft: #3a2d13;
+    --grid: #382a33;
+    --track: #362832;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --tabbar-bg: rgba(32, 22, 29, 0.92);
+    --good-soft: #1d3a1d;
+    --good-ink: #7fd67f;
+    --ovu-ink: #06222b;
+  }
+}
+
+/* 앱 설정에서 다크 강제 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1f161c;
+  --bg-deep: #120c10;
+  --card: #2b1f27;
+  --ink: #f5eaf0;
+  --ink-2: #c9b2be;
+  --ink-3: #97828d;
+  --line: #3d2e37;
+  --pink: #e94f7f;
+  --pink-strong: #f884a8;
+  --pink-soft: #45222f;
+  --pink-fade: #5a2c3c;
+  --teal: #0f9dc0;
+  --teal-deep: #4cc3de;
+  --teal-soft: #16333e;
+  --violet: #ab8ff0;
+  --violet-soft: #2f2545;
+  --amber: #dfa945;
+  --amber-soft: #3a2d13;
+  --grid: #382a33;
+  --track: #362832;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --tabbar-bg: rgba(32, 22, 29, 0.92);
+  --good-soft: #1d3a1d;
+  --good-ink: #7fd67f;
+  --ovu-ink: #06222b;
 }
 
 * {
@@ -122,7 +189,7 @@ textarea {
   max-width: 480px;
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--tabbar-bg);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
   display: grid;
@@ -219,7 +286,7 @@ textarea {
 
 .daynum.k-ovulation {
   background: var(--teal-deep);
-  color: #fff;
+  color: var(--ovu-ink);
 }
 
 .week-cell.today .daynum {
@@ -371,6 +438,122 @@ textarea {
 .banner.irregular {
   background: var(--amber-soft);
   color: var(--amber);
+}
+
+.banner.notice {
+  background: var(--pink-soft);
+  color: var(--pink-strong);
+  font-weight: 600;
+}
+
+/* ── PIN 잠금 ─────────────────────────────────────────── */
+.lock-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.lock-screen img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+.lock-screen h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.pinpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pinpad-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pin-dots {
+  display: flex;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+}
+
+.pin-dot.filled {
+  background: var(--pink);
+}
+
+.pin-msg {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pink-strong);
+}
+
+.pin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 12px;
+  justify-content: center;
+}
+
+.pin-key {
+  height: 68px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-key:active {
+  background: var(--pink-soft);
+}
+
+.pin-key.ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ── 숫자 입력 (기초체온 등) ──────────────────────────── */
+.num-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.temp-input {
+  width: 110px;
+  height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.temp-input:focus {
+  outline: none;
+  border-color: var(--pink);
 }
 
 .tip-card .tip-head {
@@ -730,8 +913,8 @@ textarea {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #e6f4e6;
-  color: #0a6b0a;
+  background: var(--good-soft);
+  color: var(--good-ink);
   width: fit-content;
 }
 

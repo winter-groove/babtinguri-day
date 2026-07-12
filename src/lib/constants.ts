@@ -50,6 +50,14 @@ export const DISCHARGE_OPTIONS: ChipOption[] = [
   { id: 'unusual', label: '평소와 다름', emoji: '⚠️' },
 ]
 
+export const MED_OPTIONS: ChipOption[] = [
+  { id: 'painkiller', label: '진통제', emoji: '💊' },
+  { id: 'pill', label: '피임약', emoji: '🌸' },
+  { id: 'supplement', label: '영양제', emoji: '🍀' },
+  { id: 'antibiotic', label: '항생제', emoji: '🧪' },
+  { id: 'otherMed', label: '기타 약', emoji: '🩹' },
+]
+
 export const SEX_OPTIONS: ChipOption[] = [
   { id: 'protected', label: '피임한 관계', emoji: '🛡️' },
   { id: 'unprotected', label: '피임 없는 관계', emoji: '❗' },

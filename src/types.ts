@@ -14,8 +14,16 @@ export interface DayLog {
   symptoms?: string[]
   discharge?: string
   sex?: string[]
+  /** 기초체온 (°C) */
+  temp?: number
+  /** 수분 섭취 (잔) */
+  water?: number
+  /** 복용약 */
+  meds?: string[]
   note?: string
 }
+
+export type Theme = 'system' | 'light' | 'dark'
 
 export interface Settings {
   /** 기록이 부족할 때 쓰는 기본 주기 길이 (일) */
@@ -24,6 +32,13 @@ export interface Settings {
   periodLength: number
   /** 황체기 길이 — 배란일 = 다음 생리 예정일 − 황체기 */
   lutealLength: number
+  theme: Theme
+}
+
+/** PIN 잠금 — PIN 원문은 저장하지 않고 salt + SHA-256 해시만 보관 */
+export interface PinLock {
+  salt: string
+  hash: string
 }
 
 export interface AppData {
@@ -32,4 +47,5 @@ export interface AppData {
   settings: Settings
   periodDays: Record<DateKey, PeriodDay>
   dayLogs: Record<DateKey, DayLog>
+  lock?: PinLock
 }
