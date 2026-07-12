@@ -1,0 +1,12 @@
+{
+  "name": "마이사이클",
+  "short_name": "마이사이클",
+  "description": "생리 주기 기록과 다음 생리 · 가임기 예측",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFF6F8",
+  "theme_color": "#E8507E",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
