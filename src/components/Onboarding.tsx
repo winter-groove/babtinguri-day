@@ -14,7 +14,7 @@ export default function Onboarding() {
   return (
     <main className="onboard">
       <div className="onboard-logo">
-        <img src="/icon.svg" alt="" />
+        <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" />
         <h1>밥팅구리의 그날</h1>
         <p>
           생리 주기를 기록하면 다음 생리와 가임기를
