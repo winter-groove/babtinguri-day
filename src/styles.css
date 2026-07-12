@@ -1,4 +1,4 @@
-/* ── 마이사이클 디자인 토큰 ─────────────────────────────── */
+/* ── 밥팅구리의 그날 디자인 토큰 ────────────────────────── */
 :root {
   color-scheme: light;
 
@@ -18,7 +18,7 @@
   --pink-fade: #f9cddb;
   --teal: #00a2c7;
   --teal-deep: #007693;
-  --teal-soft: #def2f8;
+  --teal-soft: #cfecf6;
 
   --violet: #8a6fd1;
   --violet-soft: #ede7fb;
@@ -317,8 +317,12 @@ textarea {
   width: 100%;
 }
 
-.btn {
+.action-row .btn {
   flex: 1;
+}
+
+.btn {
+  flex: none;
   height: 48px;
   border-radius: 999px;
   font-weight: 700;
@@ -476,6 +480,10 @@ textarea {
 
 .cal-cell.dim {
   opacity: 0.35;
+}
+
+.cal-cell.today .daynum {
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--pink-strong);
 }
 
 .cal-cell.future-pred .daynum.k-period {

@@ -50,7 +50,7 @@ export default function CalendarTab() {
             return (
               <button
                 key={k}
-                className={`cal-cell${inMonth ? '' : ' dim'}${isToday ? ' today week-cell' : ''}`}
+                className={`cal-cell${inMonth ? '' : ' dim'}${isToday ? ' today' : ''}`}
                 onClick={() => openDay(k)}
                 aria-label={`${toKey(d)} 상세`}
               >

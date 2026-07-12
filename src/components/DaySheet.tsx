@@ -35,6 +35,7 @@ function ChipGroup({
           <button
             key={o.id}
             className={`chip${selected.includes(o.id) ? ' on' : ''}`}
+            aria-pressed={selected.includes(o.id)}
             onClick={() => onToggle(o.id)}
           >
             <span>{o.emoji}</span> {o.label}
@@ -83,6 +84,7 @@ export default function DaySheet({ date, onClose }: { date: DateKey; onClose: ()
         <div className="chip-row">
           <button
             className={`chip${!periodDay ? ' on' : ''}`}
+            aria-pressed={!periodDay}
             onClick={() => setPeriodDay(date, null)}
           >
             기록 없음
@@ -91,6 +93,7 @@ export default function DaySheet({ date, onClose }: { date: DateKey; onClose: ()
             <button
               key={o.value}
               className={`chip${periodDay?.flow === o.value ? ' on' : ''}`}
+              aria-pressed={periodDay?.flow === o.value}
               onClick={() => setPeriodDay(date, o.value)}
             >
               <span>{o.emoji}</span> {o.label}
@@ -134,6 +137,7 @@ export default function DaySheet({ date, onClose }: { date: DateKey; onClose: ()
             <button
               key={o.id}
               className={`chip${log.discharge === o.id ? ' teal-on' : ''}`}
+              aria-pressed={log.discharge === o.id}
               onClick={() =>
                 updateLog(date, { discharge: log.discharge === o.id ? undefined : o.id })
               }

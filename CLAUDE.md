@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-마이사이클 — 생리 주기를 기록하고 다음 생리·가임기·배란일을 예측하는 모바일 우선 PWA.
+밥팅구리의 그날 — 생리 주기를 기록하고 다음 생리·가임기·배란일을 예측하는 모바일 우선 PWA.
+(코드 내부 식별자는 초기 이름 그대로: 패키지명 `mycycle`, localStorage 키 `mycycle.v1` — 바꾸면 기존 데이터가 유실되므로 유지)
 글로벌 주기 추적 앱(Flo·Clue)의 기능 구성을 벤치마킹한 **오리지널 구현** — 타 앱의 문구·그래픽을 복제해 넣지 말 것. UI 문구는 전부 한국어.
 
 ## 명령어

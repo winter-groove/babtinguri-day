@@ -2,3 +2,7 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# 브라우저 점검 아티팩트
+.playwright-mcp/
+/*.png
