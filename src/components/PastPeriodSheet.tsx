@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../App'
 import { addDays, diffDays, formatMD } from '../lib/dates'
+import DatePicker from './DatePicker'
 import Sheet from './Sheet'
 import Stepper from './Stepper'
 
@@ -51,13 +52,7 @@ export default function PastPeriodSheet({ onClose }: { onClose: () => void }) {
 
       <section className="log-section">
         <h4>📅 생리 시작일</h4>
-        <input
-          type="date"
-          className="date-input"
-          max={today}
-          value={start}
-          onChange={(e) => setStart(e.target.value)}
-        />
+        <DatePicker value={start} max={today} onChange={setStart} />
       </section>
 
       <section className="log-section">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../App'
 import { DEFAULT_SETTINGS } from '../lib/storage'
+import DatePicker from './DatePicker'
 import Stepper from './Stepper'
 
 export default function Onboarding() {
@@ -25,14 +26,8 @@ export default function Onboarding() {
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div className="field">
-          <label htmlFor="ob-date">마지막 생리 시작일</label>
-          <input
-            id="ob-date"
-            type="date"
-            max={today}
-            value={lastStart}
-            onChange={(e) => setLastStart(e.target.value)}
-          />
+          <label>마지막 생리 시작일</label>
+          <DatePicker value={lastStart} max={today} onChange={setLastStart} />
         </div>
         <div className="setting-row" style={{ borderBottom: 'none', padding: 0 }}>
           <div className="setting-name">생리 기간</div>

@@ -552,21 +552,88 @@ textarea {
   box-shadow: none;
 }
 
-/* ── 지난 생리 기록 ───────────────────────────────────── */
-.date-input {
-  width: 100%;
-  height: 46px;
+/* ── 인앱 날짜 선택기 ─────────────────────────────────── */
+/* 브라우저 기본 date 팝업은 좁은 화면에서 잘려서, 달력을 직접 그린다 */
+.dp {
   border: 1.5px solid var(--line);
-  border-radius: 12px;
-  padding: 0 12px;
+  border-radius: 14px;
+  padding: 8px 8px 10px;
   background: var(--bg);
-  color: var(--ink);
-  font-weight: 600;
 }
 
-.date-input:focus {
-  outline: none;
-  border-color: var(--pink);
+.dp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 4px;
+}
+
+.dp-head span {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.dp-head button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+.dp-head button:hover:not(:disabled) {
+  background: var(--track);
+}
+
+.dp-head button:disabled {
+  opacity: 0.3;
+}
+
+.dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dp-wd {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 4px 0;
+}
+
+.dp-wd.sun {
+  color: var(--pink-strong);
+}
+
+.dp-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dp-cell.dim {
+  opacity: 0.35;
+}
+
+.dp-cell:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.dp-cell:hover:not(:disabled):not(.sel) {
+  background: var(--track);
+}
+
+.dp-cell.sel {
+  background: var(--pink-strong);
+  color: #fff;
 }
 
 .run-row {
@@ -1243,20 +1310,6 @@ textarea {
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink-2);
-}
-
-.onboard input[type='date'] {
-  height: 48px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 0 14px;
-  background: var(--card);
-  color: var(--ink);
-}
-
-.onboard input[type='date']:focus {
-  outline: none;
-  border-color: var(--pink);
 }
 
 .privacy-note {
